@@ -23,3 +23,4 @@ CREATE TABLE morceaux (
         REFERENCES playlists(id)
         ON DELETE CASCADE
 );
+
