@@ -3,7 +3,7 @@ CREATE TABLE playlists (
     nom VARCHAR(100) NOT NULL,
     creator_pseudo VARCHAR(50) NOT NULL,
     mood ENUM('study', 'gym', 'chill', 'road_trip', 'party') NOT NULL,
-    visibility ENUM('public', 'private') NOT NULL DEFAULT 'public',
+    visibility BOOLEAN DEFAULT TRUE,
     creation_date DATE DEFAULT (CURRENT_DATE)
 );
 
@@ -23,4 +23,3 @@ CREATE TABLE morceaux (
         REFERENCES playlists(id)
         ON DELETE CASCADE
 );
-

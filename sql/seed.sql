@@ -8,7 +8,7 @@ INSERT INTO playlists (
     'didji',
     'nour',
     'road_trip',
-    'private',
+    FALSE,
     '2026-12-11'
 );
 
