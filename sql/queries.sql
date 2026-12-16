@@ -29,3 +29,16 @@ SELECT genre, COUNT(*) AS br FROM morceaux GROUP BY genre;
 SELECT artiste SUM(listens) AS totale_listen FROM morceaux GROUP BY artiste ORDER BY totale_listen DESC;
 SELECT playlist_id, COUNT(*) AS totale FROM morceaux GROUP BY playlist_id;
 SELECT playlist_id, COUNT(*) AS totale FROM morceaux GROUP BY playlist_id HAVING totale >= 5;
+
+--bonus;
+SELECT nom, mood, titre FROM playlists
+INNER JOIN morceaux ON playlists.id = morceaux.playlist_id;
+SELECT nom, ROUND(SUM(duration_seconds /60), 2) AS totale FROM playlists
+INNER JOIN morceaux ON playlists.id = morceaux.playlist_id
+GROUP BY nom;
+SELECT playlists.nom, morceaux.titre FROM playlists
+LEFT JOIN morceaux ON playlists.id = morceaux.playlist_id
+WHERE morceaux.titre IS NULL;
+SELECT playlists.mood, COUNT(morceaux.titre) AS totale FROM playlists
+INNER JOIN morceaux ON playlists.id = morceaux.playlist_id
+GROUP BY playlists.mood;
